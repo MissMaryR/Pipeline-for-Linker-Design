@@ -177,7 +177,7 @@ If `1_submit_af3_bulk.py` is not found at submission time, the script will print
 
 ## Notes
 
-- The `LigMPNN.sh` template runs **10 LigMPNN passes** per design by default (`NUM_RUNS=10`) with a bias toward G and S residues (`--bias_AA "G:2.0,S:2.0"`). Adjust these in the template as needed before running step 2. Make sure `NUM_RUNS` in `4_TopDesigns.sh` matches.
+- The `LigMPNN.sh` template runs **10 LigMPNN passes** per design by default (`NUM_RUNS=10`) with a bias toward G and S residues (`--bias_AA "G:2.0,S:2.0"`). Adjust these in the template as needed before running step 2. Make sure `NUM_RUNS` in `4_TopDesigns.sh` matches. A bias of 2.0 is a moderate boost; 5.0+ is a strong push toward that AA.
 - `4_TopDesigns.sh` defaults to `NUM_CHAINS=1` (monomer). If your fusion protein is a multimer, update this before submitting.
 - If your linker uses residues outside of G, S, A, and E (e.g., a purely polyglycine linker), use `--linker-chars` to extend the detection alphabet.
 - If linker detection picks up the wrong region, try adjusting `--min-linker` to increase the minimum required run length.
