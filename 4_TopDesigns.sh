@@ -18,7 +18,7 @@ mkdir -p logs
 round=$(basename "$PWD")
 NUM_RUNS=10          # Must match NUM_RUNS in LigMPNN.sh
 MPNN_DIR="MPNN"      # Folder containing PDB files and LigMPNN_*.sh scripts
-BASE_PATH="/quobyte/jbsiegelgrp/missmaryr/${round}/MPNN_outputs"  # ← path to MPNN_outputs on the cluster
+BASE_PATH="/quobyte/jbsiegelgrp/username/${round}/MPNN_outputs"  # ← path to MPNN_outputs on the cluster
 
 NUM_CHAINS=1         # Number of chains for AF3 prediction
                      # 1 = monomer       -> id: ["A"]
