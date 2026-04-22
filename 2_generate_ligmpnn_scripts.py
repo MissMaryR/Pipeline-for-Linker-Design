@@ -5,8 +5,7 @@ python 2_generate_ligmpnn_scripts.py
 For every AlphaFold3-style JSON in the current directory:
   1. Extracts the full protein sequence from chain A (or whichever chain is present).
   2. Detects the synthetic linker between the two fused protein domains by finding
-     the longest continuous run of "linker-like" residues (G, S, A, E — the amino
-     acids most commonly used in flexible/rigid linkers such as GGS, G4S, EAAAK, etc.).
+     the longest continuous run of "linker-like" residues (G / S).
      A minimum run length of 5 residues is required to avoid false positives from
      short GS stretches inside globular domains.
   3. Generates a customised copy of the provided LigMPNN SLURM template, updating
@@ -39,7 +38,7 @@ from pathlib import Path
 # Linker detection
 # ---------------------------------------------------------------------------
 
-DEFAULT_LINKER_CHARS = "GSAE"   # G, S flexible; A, E rigid-linker building blocks
+DEFAULT_LINKER_CHARS = "GS"   # find G & S
 DEFAULT_MIN_LINKER   = 5        # ignore short GS di/tri-peptides inside folded domains
 
 
